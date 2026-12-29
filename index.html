@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+====================================================================
+  ZACHARY HALL — ELECTRICAL, UNDER POTENTIAL SOLUTIONS
+====================================================================
+  CHANGELOG
+  v1.1 — 2026-12-29 — Published. Zach said yes the same day to
+                       being the umbrella's electrician, and the
+                       owner ordered his services sold under the
+                       umbrella. Published to Potential2/
+                       potential-electrical and linked from the
+                       umbrella site. No other change to the page.
+  v1.0 — 2026-12-29 — First build, draft only. Built on the owner's
+                       word the same day: highlight Zach, build him
+                       his own site to go under the umbrella.
+                       DRAFT: not published, not linked into any live
+                       site. The owner asked Zach on December 29 by
+                       message to say ok to a website for him under
+                       the umbrella company. No reply yet. This page
+                       goes live only after Zach says ok.
+  Truth rules held in this draft:
+    - No claim that Zach is a licensed electrician. His licence
+      is unproven. No "licensed and insured", no bonded, no
+      formed, no covered claims about the company either.
+    - No jobs claimed as done. His Facebook shows no jobs. The
+      one real job on record, a kitchen fuse box to be swapped
+      for a breaker panel, is named only as work lined up now,
+      never as completed work.
+    - No phone number for Zach on the page. Which of his numbers
+      is public is unconfirmed. The only number is Michael's.
+    - No photo of Zach. He has not agreed to the site yet.
+    - No "owner" or internal council terms. Plain full words.
+  The honest shape, as the page states it: electrical work is
+  passed to Zachary Hall. He does the work himself and deals
+  direct with the customer. The client agrees the work with
+  Zach and pays him direct. Potential Solutions never sells,
+  supervises, or pulls permits for electrical work.
+  Single-file HTML, no frameworks, no build step.
+  Intended repository name for the later publish step:
+  potential-electrical.
+====================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zachary Hall — Electrical | Potential Solutions</title>
+<meta name="description" content="Electrical work under Potential Solutions, done by Zachary Hall: breaker panel upgrades and fuse box replacement in the Piedmont Triad, North Carolina. Call (336) 803-3688.">
+<style>
+  :root{
+    --ink:#1f2d2b;
+    --paper:#faf7f2;
+    --accent:#2f6f5e;
+    --accent-2:#e8a33d;
+    --muted:#6b7a77;
+    --card:#ffffff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;}
+  a{color:var(--accent);text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,0.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.06);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;}
+  .logo{font-weight:700;font-size:1.25rem;color:var(--accent);letter-spacing:0.5px;}
+  .logo span{color:var(--accent-2);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav ul li a{color:var(--ink);font-weight:500;font-size:0.95rem;}
+  nav ul li a:hover{color:var(--accent);}
+  .nav-cta{background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:0.9rem;}
+  .nav-cta:hover{background:#255a4c;}
+  @media (max-width:760px){nav ul{display:none;}}
+  .hero{padding:64px 0 56px;background:linear-gradient(135deg,#e7f4ec,#fdf6e0);border-bottom:1px solid rgba(47,111,94,0.12);}
+  .eyebrow{color:var(--accent-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:0.8rem;margin-bottom:12px;display:block;}
+  h1{font-size:2.6rem;line-height:1.15;margin-bottom:18px;}
+  .hero p.lead{color:var(--muted);font-size:1.1rem;max-width:56ch;margin-bottom:28px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:#255a4c;}
+  .btn-secondary{border-color:var(--accent);color:var(--accent);background:transparent;}
+  .btn-secondary:hover{background:var(--accent);color:#fff;}
+  section{padding:64px 0;}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 40px;}
+  .section-head h2{font-size:2rem;margin-bottom:10px;}
+  .section-head p{color:var(--muted);}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .service-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 4px 16px rgba(31,45,43,0.06);border:1px solid rgba(0,0,0,0.05);border-top:4px solid var(--accent);}
+  .service-card h3{font-size:1.2rem;margin-bottom:8px;}
+  .service-card p{color:var(--muted);font-size:0.95rem;}
+  .about{background:var(--card);border-top:1px solid rgba(0,0,0,0.06);border-bottom:1px solid rgba(0,0,0,0.06);}
+  .about-text{max-width:760px;margin:0 auto;}
+  .about-text h2{font-size:1.9rem;margin-bottom:14px;text-align:center;}
+  .about-text p{color:var(--muted);margin-bottom:14px;}
+  .about-text p strong{color:var(--ink);}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .step{background:var(--card);border-radius:var(--radius);padding:28px;border:1px solid rgba(0,0,0,0.05);box-shadow:0 4px 16px rgba(31,45,43,0.06);}
+  .step .num{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px;}
+  .step h3{font-size:1.1rem;margin-bottom:8px;}
+  .step p{color:var(--muted);font-size:0.95rem;}
+  footer{background:var(--ink);color:rgba(255,255,255,0.75);padding:48px 0 28px;}
+  .footer-inner{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+  @media (max-width:700px){.footer-inner{grid-template-columns:1fr;}}
+  footer h4{color:#fff;margin-bottom:14px;font-size:1rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:8px;font-size:0.9rem;}
+  footer ul li a{color:rgba(255,255,255,0.75);}
+  footer ul li a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;text-align:center;font-size:0.8rem;color:rgba(255,255,255,0.5);}
+  .call-bar{display:none;}
+  @media (max-width:760px){
+    .call-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid rgba(0,0,0,0.12);padding:10px 14px;box-shadow:0 -6px 18px rgba(31,45,43,0.12);}
+    .call-bar a{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-weight:700;font-size:0.95rem;}
+    .call-bar .cb-call{background:var(--accent);color:#fff;}
+    .call-bar .cb-quote{border:2px solid var(--accent);color:var(--accent);}
+    body{padding-bottom:64px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Potential <span>Solutions</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#more">More Under the Roof</a></li>
+      <li><a href="tel:+13368033688" class="nav-cta">Call (336) 803-3688</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Potential Solutions — Electrical Work</span>
+    <h1>Electrical work, done by the man who does it.</h1>
+    <p class="lead">Zachary Hall does the electrical work under Potential Solutions. You call one number, the work is passed to Zach, and he does it himself and deals direct with you.</p>
+    <div class="btn-row">
+      <a href="tel:+13368033688" class="btn btn-primary">Call Michael: (336) 803-3688</a>
+      <a href="https://potential2.github.io/potential-solutions/" class="btn btn-secondary">Back to Potential Solutions</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap about-text">
+    <span class="eyebrow" style="text-align:center;">Who He Is</span>
+    <h2>Zachary Hall</h2>
+    <p><strong>Zachary Hall is the electrician Potential Solutions passes electrical work to.</strong> He does the work himself, in person, and talks direct with the customer about what the job needs.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What the Work Covers</span>
+      <h2>Electrical work</h2>
+      <p>Straight work, plainly named. If it is not on this list, ask.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Breaker Panel Upgrades</h3>
+        <p>An old panel swapped out for a new breaker panel, sized to what the house needs.</p>
+      </div>
+      <div class="service-card">
+        <h3>Fuse Box Replacement</h3>
+        <p>An old fuse box replaced with a breaker panel, so a house stops running on plug fuses. This is the work lined up now: a kitchen fuse box swapped for a breaker panel.</p>
+      </div>
+      <div class="service-card">
+        <h3>Ask About Other Electrical Work</h3>
+        <p>If the work is electrical and it is not on this list, ask. Zach will say plainly whether it is work he does or work to pass on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>One call, then you deal direct with Zach</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Call Potential Solutions</h3>
+        <p>Call Michael at (336) 803-3688 and say the work is electrical.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>The work is passed to Zach</h3>
+        <p>Zach looks at the job and talks direct with you about what it needs.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>You deal direct with Zach</h3>
+        <p>You agree the work with Zach and pay him direct. Potential Solutions never sells the electrical work, never supervises it, and never pulls permits for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more" class="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Under One Roof</span>
+      <h2>More under Potential Solutions</h2>
+      <p>Electrical work is one service under the same roof. The rest of the family:</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Potential Solutions</h3>
+        <p>One call gets a house rent-ready.</p>
+        <a class="card-link" href="https://potential2.github.io/potential-solutions/" style="font-weight:700;">Visit the umbrella site</a>
+      </div>
+      <div class="service-card">
+        <h3>Cleaning</h3>
+        <p>Jennifer Superior Cleaning Service — homes, rentals, move-ins and move-outs, run by Jen Laws herself.</p>
+        <a class="card-link" href="https://potential2.github.io/triad-fresh-cleaning/" style="font-weight:700;">Visit the cleaning site</a>
+      </div>
+      <div class="service-card">
+        <h3>Property Maintenance</h3>
+        <p>The rent-ready service: clean outs, turnover work, lock changes, debris removal, and light maintenance and repairs.</p>
+        <a class="card-link" href="https://potential2.github.io/potential-maintenance/" style="font-weight:700;">Visit the maintenance site</a>
+      </div>
+      <div class="service-card">
+        <h3>Candles</h3>
+        <p>Triad Wick and Wax — hand-poured candles, made here in the Triad.</p>
+        <a class="card-link" href="https://potential2.github.io/triad-wick-wax/" style="font-weight:700;">Visit the candle site</a>
+      </div>
+      <div class="service-card">
+        <h3>Website and App Development</h3>
+        <p>Websites and Android applications, designed, built, and published.</p>
+        <a class="card-link" href="https://potential2.github.io/bojops/" style="font-weight:700;">Visit the developer site</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="logo" style="color:#fff;">Potential <span>Solutions</span></div>
+      <p style="margin-top:12px;font-size:0.9rem;color:rgba(255,255,255,0.6);max-width:34ch;">Electrical work under Potential Solutions, done by Zachary Hall. Piedmont Triad, North Carolina.</p>
+    </div>
+    <div>
+      <h4>More</h4>
+      <ul>
+        <li><a href="https://potential2.github.io/potential-solutions/">Potential Solutions</a></li>
+        <li><a href="https://potential2.github.io/triad-fresh-cleaning/">Cleaning Service</a></li>
+        <li><a href="https://potential2.github.io/potential-maintenance/">Property Maintenance</a></li>
+        <li><a href="https://potential2.github.io/triad-wick-wax/">Candles</a></li>
+        <li><a href="https://potential2.github.io/bojops/">Website and App Development</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+13368033688">Michael: (336) 803-3688</a></li>
+        <li><a href="mailto:potentialrealty2@gmail.com">potentialrealty2@gmail.com</a></li>
+        <li><a href="https://potential2.github.io/potential-solutions/">potential2.github.io/potential-solutions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Potential Solutions.</div>
+</footer>
+
+<div class="call-bar">
+  <a class="cb-call" href="tel:+13368033688">Call Michael</a>
+  <a class="cb-quote" href="https://potential2.github.io/potential-solutions/">Umbrella Site</a>
+</div>
+
+</body>
+</html>
