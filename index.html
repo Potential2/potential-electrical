@@ -6,6 +6,29 @@
   ZACHARY HALL — ELECTRICAL, UNDER POTENTIAL SOLUTIONS
 ====================================================================
   CHANGELOG
+  v1.3 — 2026-12-29 — Price menu added on the owner's Dec 29
+                       order ("fuck quotes put fixed rate prices
+                       and an hourly rate for diagnostics 50 per
+                       hour per tech proper menu of prices no
+                       surprises"). Fixed prices from the owner's
+                       Dec 29 pricing table (68 rows, saved in
+                       the outbox): diagnostics $50/hour per
+                       tech; 11 fixed services; permit fee at
+                       cost, no markup. Zach has NOT agreed any
+                       price yet — the owner is sending him the
+                       live link to say what to change. The v1.2
+                       portrait goes live with this push.
+  v1.2 — 2026-12-29 — STAGED, NOT LIVE. Photos: portrait of Zach
+                       added from his own Facebook profile
+                       picture (profile 61590740723028, verified
+                       by looking at it), on the owner's Dec 29
+                       order. Job photos NOT yet added: his
+                       Facebook job photos cannot be downloaded
+                       from this lane (private posts, no direct
+                       image URLs; browser fetch still owed —
+                       see the pending list in the Photos section
+                       comment). Nothing pushed; live page is
+                       still v1.1.
   v1.1 — 2026-12-29 — Published. Zach said yes the same day to
                        being the umbrella's electrician, and the
                        owner ordered his services sold under the
@@ -24,13 +47,23 @@
     - No claim that Zach is a licensed electrician. His licence
       is unproven. No "licensed and insured", no bonded, no
       formed, no covered claims about the company either.
-    - No jobs claimed as done. His Facebook shows no jobs. The
-      one real job on record, a kitchen fuse box to be swapped
-      for a breaker panel, is named only as work lined up now,
-      never as completed work.
+    - No jobs claimed as done. His Facebook captions name
+      electrical work (Dec 4, 2026 "100 amp outdoor Sub
+      panel"; Jul 24, 2026 "Nailed this job in 3 hours";
+      Nov 25, 2025 "Installing new lighting"), but the
+      photos themselves are not yet seen, so no job is
+      pictured or described as done here until the photos
+      are looked at. The one real job on record, a kitchen
+      fuse box to be swapped for a breaker panel, is named
+      only as work lined up now, never as completed work.
     - No phone number for Zach on the page. Which of his numbers
       is public is unconfirmed. The only number is Michael's.
-    - No photo of Zach. He has not agreed to the site yet.
+    - One photo of Zach: his own Facebook profile picture,
+      added Dec 29 on the owner's order ("Add photos of
+      electric jobs and some photos of zack"). Job photos
+      follow once they are fetched by a browser signed in
+      to Facebook — this lane cannot download his private
+      post photos.
     - No "owner" or internal council terms. Plain full words.
   The honest shape, as the page states it: electrical work is
   passed to Zachary Hall. He does the work himself and deals
@@ -88,11 +121,24 @@
   .service-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 4px 16px rgba(31,45,43,0.06);border:1px solid rgba(0,0,0,0.05);border-top:4px solid var(--accent);}
   .service-card h3{font-size:1.2rem;margin-bottom:8px;}
   .service-card p{color:var(--muted);font-size:0.95rem;}
+  .price-list{max-width:760px;margin:0 auto;background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,0.05);box-shadow:0 4px 16px rgba(31,45,43,0.06);overflow:hidden;}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 24px;border-bottom:1px solid rgba(0,0,0,0.06);}
+  .price-row:last-child{border-bottom:none;}
+  .price-row .p-name{font-weight:600;}
+  .price-row .p-note{color:var(--muted);font-size:0.9rem;font-weight:400;}
+  .price-row .p-price{font-weight:700;color:var(--accent);white-space:nowrap;font-size:1.05rem;}
+  .price-foot{max-width:760px;margin:18px auto 0;color:var(--muted);font-size:0.95rem;text-align:center;}
   .about{background:var(--card);border-top:1px solid rgba(0,0,0,0.06);border-bottom:1px solid rgba(0,0,0,0.06);}
   .about-text{max-width:760px;margin:0 auto;}
   .about-text h2{font-size:1.9rem;margin-bottom:14px;text-align:center;}
   .about-text p{color:var(--muted);margin-bottom:14px;}
   .about-text p strong{color:var(--ink);}
+  .photos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .photo-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(0,0,0,0.05);box-shadow:0 4px 16px rgba(31,45,43,0.06);}
+  .photo-card img{display:block;width:100%;height:auto;}
+  .photo-card.portrait img{max-width:260px;margin:0 auto;}
+  .photo-card figcaption{padding:14px 18px;color:var(--muted);font-size:0.95rem;}
+  .photo-card figcaption strong{color:var(--ink);}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
   .step{background:var(--card);border-radius:var(--radius);padding:28px;border:1px solid rgba(0,0,0,0.05);box-shadow:0 4px 16px rgba(31,45,43,0.06);}
   .step .num{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px;}
@@ -124,6 +170,8 @@
     <div class="logo">Potential <span>Solutions</span></div>
     <ul>
       <li><a href="#services">Services</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#photos">Photos</a></li>
       <li><a href="#how">How It Works</a></li>
       <li><a href="#more">More Under the Roof</a></li>
       <li><a href="tel:+13368033688" class="nav-cta">Call (336) 803-3688</a></li>
@@ -151,6 +199,49 @@
   </div>
 </section>
 
+<section id="photos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Photos</span>
+      <h2>The man and the work</h2>
+      <p>Zachary Hall, and the electrical work he does. Job photos go first when they land.</p>
+    </div>
+    <!--
+      JOB PHOTOS — PENDING, DO NOT PUBLISH THIS COMMENT AS A VISIBLE NOTE.
+      Fetch each post in a browser signed in to Facebook (this lane
+      cannot download private post photos; facebook-cli returns no
+      image URLs and the photo pages answer 400 to curl). Save each
+      verified photo into images/ under the filename shown, look at
+      it first, and only add the figure if it actually shows
+      electrical work. Jobs go FIRST in the grid, before the portrait.
+      Caption each one with Zach's own words from the post only.
+      1. images/sub-panel-2026-12-04.jpg — Dec 4, 2026, "100 amp outdoor Sub panel"
+         https://facebook.com/61590740723028/posts/pfbid02Gppjr22ssVDQvPLcYAPPpg2dKske5UXebKxKD2Z9H1xSN3GoWc7S7P3dbvAnmBQxl/
+      2. images/job-2026-07-24.jpg — Jul 24, 2026, "Nailed this job in 3 hours"
+         https://facebook.com/61590740723028/posts/pfbid02cK9YSPuAf5ViYaDCkShHcDvfw84qigML33b5NzDgv
+      3. images/job-2026-07-17.jpg — Jul 17, 2026, "Man this thing was a beast today"
+         https://facebook.com/61590740723028/posts/pfbid034cGUjtQwBJYGAPLJbksK6RqtJ37C53FLqp8ziXn4M
+      4. images/work-2026-11-11.jpg — Nov 11, 2026, "Work work work"
+         https://facebook.com/61590740723028/posts/pfbid0ksHozLZTg5GkeZqpqZ3CZQ1yYpzbZgtxUdTCLUdguA
+      5. images/lighting-2025-11-25.jpg — Nov 25, 2025, "Installing new lighting" (second profile)
+         https://facebook.com/61575088193875/posts/pfbid02Z5k5YcmuaKycMVFjewVL5NHTXf2QGR4rvELfmJRL2
+      6. images/remodel-2026-02-25.jpg — Feb 25, 2026, "Finally finished the remodel today." (second profile)
+         https://facebook.com/61575088193875/posts/pfbid026G9vspL7ssV1f5BbNHR6zBRuqafetx4ZDZuyzTcpz
+         Only if the photo shows electrical work; a remodel photo that shows none stays out.
+      Also check, same way: Sep 24, 2026, Aug 2, 2026, Jun 15, 2026 (no-caption photo posts, first profile)
+      and Mar 18, 2026 "French doors" (second profile). Leave out: market photos, recovery and family
+      photos, memes, the e-bike post, the well-pipe post, the bail bonds share.
+      The filtered profile picture (second profile) was looked at and left out — the plain selfie below is the portrait.
+    -->
+    <div class="photos-grid">
+      <figure class="photo-card portrait">
+        <img src="images/zachary-hall.jpg" alt="Zachary Hall" width="199" height="200">
+        <figcaption><strong>Zachary Hall</strong> — the electrician Potential Solutions passes electrical work to.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="services">
   <div class="wrap">
     <div class="section-head">
@@ -172,6 +263,31 @@
         <p>If the work is electrical and it is not on this list, ask. Zach will say plainly whether it is work he does or work to pass on.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Fixed Prices</span>
+      <h2>The price is the price</h2>
+      <p>Fixed prices, no quotes, no surprises. The fixed price covers the job — parts and labour. The permit fee is added at cost, no markup. Diagnostics is the only hourly line.</p>
+    </div>
+    <div class="price-list">
+      <div class="price-row"><span class="p-name">Diagnostics <span class="p-note">— finding what is wrong</span></span><span class="p-price">$50 per hour, per tech</span></div>
+      <div class="price-row"><span class="p-name">100A panel upgrade</span><span class="p-price">$1,800</span></div>
+      <div class="price-row"><span class="p-name">150A panel upgrade</span><span class="p-price">$2,150</span></div>
+      <div class="price-row"><span class="p-name">200A panel upgrade</span><span class="p-price">$2,500</span></div>
+      <div class="price-row"><span class="p-name">400A panel upgrade</span><span class="p-price">$5,500</span></div>
+      <div class="price-row"><span class="p-name">Dedicated circuit</span><span class="p-price">$550</span></div>
+      <div class="price-row"><span class="p-name">Subpanel, 60–100A</span><span class="p-price">$1,650</span></div>
+      <div class="price-row"><span class="p-name">Whole-house surge protector</span><span class="p-price">$400</span></div>
+      <div class="price-row"><span class="p-name">Generator transfer switch</span><span class="p-price">$950</span></div>
+      <div class="price-row"><span class="p-name">Level 2 EV charger circuit</span><span class="p-price">$2,150</span></div>
+      <div class="price-row"><span class="p-name">Service mast / weatherhead</span><span class="p-price">$950</span></div>
+      <div class="price-row"><span class="p-name">New outlet</span><span class="p-price">$550</span></div>
+    </div>
+    <p class="price-foot">Permit fee at cost, by place — High Point $75, Greensboro $75 through December 31, 2026 then $85, Gibsonville $90, Winston-Salem and Guilford County $75 minimum — plus the $10 state fee on trade permits from January 1, 2027. No other charges.</p>
   </div>
 </section>
 
